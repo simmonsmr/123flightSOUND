@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>123flightSOUND – Changelog</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent:   #F5C400;
+  --blue:     #005EB8;
+  --green:    #00C48C;
+  --red:      #E84040;
+  --bg:       #0B0E14;
+  --bg-card:  #0F1520;
+  --bg-panel: #131C2E;
+  --border:   #1E2E4A;
+  --border-hi:#2A3F63;
+  --t1: #E8EDF5;
+  --t2: #7D93B5;
+  --t3: #3A4F70;
+  --mono: #5DADE2;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--t1); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.6; }
+body { max-width: 780px; margin: 0 auto; padding: 48px 28px 80px; }
+
+/* ── HEADER ── */
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 28px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand-block .wordmark {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.brand-block .tagline {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-top: 4px;
+}
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(245,196,0,0.07);
+  border: 1px solid rgba(245,196,0,0.28);
+  border-radius: 999px;
+  padding: 5px 14px 5px 10px;
+}
+.version-pill .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  flex-shrink: 0;
+}
+.version-pill span {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* ── LANGUAGE COLUMNS ── */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+@media (max-width: 580px) { .columns { grid-template-columns: 1fr; } }
+
+/* ── LANG HEADER ── */
+.lang-head {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-hi), transparent);
+}
+
+/* ── CHANGE ITEM ── */
+.change {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.change-badge {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.change-badge svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge-fix    { background: rgba(232,64,64,0.12);  color: var(--red);   border: 1px solid rgba(232,64,64,0.25); }
+.badge-sec    { background: rgba(0,94,184,0.14);    color: var(--mono);  border: 1px solid rgba(0,94,184,0.28); }
+.badge-arch   { background: rgba(0,196,140,0.10);   color: var(--green); border: 1px solid rgba(0,196,140,0.22); }
+.badge-ux     { background: rgba(245,196,0,0.10);   color: var(--accent);border: 1px solid rgba(245,196,0,0.22); }
+.badge-build  { background: rgba(125,147,181,0.10); color: var(--t2);    border: 1px solid rgba(125,147,181,0.22); }
+
+.change-body {}
+.change-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t1);
+  letter-spacing: 0.2px;
+  margin-bottom: 3px;
+}
+.change-desc {
+  font-size: 11.5px;
+  color: var(--t2);
+  line-height: 1.55;
+}
+code {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: var(--mono);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-block">
+    <div class="wordmark">123flightSOUND</div>
+    <div class="tagline">Cabin Systems · Release Notes</div>
+  </div>
+  <div class="version-pill">
+    <div class="dot"></div>
+    <span>V 1.0.5 → 2.0</span>
+  </div>
+</header>
+
+<div class="columns">
+
+  <!-- ══ ENGLISH ══ -->
+  <div>
+    <div class="lang-head">English</div>
+
+    <div class="change">
+      <div class="change-badge badge-ux">
+        <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M5 12h14"/><path d="M8 7V3h8v4l2 5H6L8 7z"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Stay on top</div>
+        <div class="change-desc">
+          Pin button in the toolbar keeps the window above all other
+          applications. Active state is highlighted in amber.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-fix">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Bugfix – file extensions</div>
+        <div class="change-desc">
+          <code>README.txt</code> listed three files with the wrong
+          <code>.m4a</code> extension. Corrected to <code>.mp3</code> for
+          <code>Boarding_Music</code>, <code>Safety_Video</code>,
+          and <code>cabinambient</code>.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-sec">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Security – Electron hardening</div>
+        <div class="change-desc">
+          Removed <code>webSecurity: false</code>. Added <code>preload.js</code>
+          with <code>contextBridge</code>. Local audio files are now served
+          via a dedicated <code>localfile://</code> protocol handler instead.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-arch">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Architecture – separation of concerns</div>
+        <div class="change-desc">
+          CSS extracted to <code>style.css</code>, JS to <code>renderer.js</code>.
+          All inline <code>onclick</code> attributes removed in favour of
+          centralised <code>addEventListener</code> bindings.
+          Fixed memory leak caused by missing <code>URL.revokeObjectURL()</code> calls.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-ux">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">UX – shortcuts & error feedback</div>
+        <div class="change-desc">
+          11 keyboard shortcuts (C/A/B/W/S/D/F/P/X/K/L) plus
+          <kbd style="font-family:'DM Mono',monospace;font-size:10px;padding:1px 5px;border:1px solid var(--border);border-radius:3px;">Esc</kbd>
+          to stop all. Error buttons now flash red instead of
+          updating only the status bar text.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-build">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Build – dependencies & metadata</div>
+        <div class="change-desc">
+          Electron bumped to <code>^30.0.0</code>, electron-builder to
+          <code>^25.0.0</code>. Added <code>author</code> field.
+          <code>logo2.png</code> and all new source files added to the
+          <code>files</code> array.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DEUTSCH ══ -->
+  <div>
+    <div class="lang-head">Deutsch</div>
+
+    <div class="change">
+      <div class="change-badge badge-ux">
+        <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M5 12h14"/><path d="M8 7V3h8v4l2 5H6L8 7z"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Immer im Vordergrund</div>
+        <div class="change-desc">
+          Pin-Button in der Toolbar hält das Fenster über allen anderen
+          Anwendungen. Aktiver Zustand wird in Gelb hervorgehoben.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-fix">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Bugfix – Dateiendungen</div>
+        <div class="change-desc">
+          <code>README.txt</code> enthielt drei falsche <code>.m4a</code>-Einträge.
+          Korrigiert auf <code>.mp3</code> für <code>Boarding_Music</code>,
+          <code>Safety_Video</code> und <code>cabinambient</code>.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-sec">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Sicherheit – Electron</div>
+        <div class="change-desc">
+          <code>webSecurity: false</code> entfernt. Neues <code>preload.js</code>
+          mit <code>contextBridge</code>. Lokale Audiodateien werden über ein
+          eigenes <code>localfile://</code>-Protokoll sicher geladen.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-arch">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Architektur – Trennung der Zuständigkeiten</div>
+        <div class="change-desc">
+          CSS nach <code>style.css</code>, JavaScript nach <code>renderer.js</code> ausgelagert.
+          Alle <code>onclick</code>-Attribute entfernt – Events werden jetzt
+          zentral per <code>addEventListener</code> gebunden.
+          Memory-Leak durch fehlende <code>URL.revokeObjectURL()</code>-Aufrufe behoben.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-ux">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">UX – Shortcuts & Fehlerfeedback</div>
+        <div class="change-desc">
+          11 Tastatur-Shortcuts (C/A/B/W/S/D/F/P/X/K/L) und
+          <kbd style="font-family:'DM Mono',monospace;font-size:10px;padding:1px 5px;border:1px solid var(--border);border-radius:3px;">Esc</kbd>
+          zum Stoppen. Fehler-Buttons blinken jetzt rot statt nur
+          Text im Statusfeld zu ändern.
+        </div>
+      </div>
+    </div>
+
+    <div class="change">
+      <div class="change-badge badge-build">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div class="change-body">
+        <div class="change-title">Build – Abhängigkeiten & Metadaten</div>
+        <div class="change-desc">
+          Electron auf <code>^30.0.0</code>, electron-builder auf <code>^25.0.0</code>
+          aktualisiert. <code>author</code>-Feld hinzugefügt.
+          <code>logo2.png</code> und neue Quelldateien in die
+          <code>files</code>-Liste aufgenommen.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>123flightSOUND · Cabin Systems · © 2025 · V2.0</p>
+</footer>
+
+</body>
+</html>

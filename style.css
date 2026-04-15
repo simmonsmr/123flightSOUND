@@ -1,0 +1,459 @@
+:root {
+  --accent:        #F5C400;
+  --accent-dim:    #B89200;
+  --accent-mid:    #005EB8;
+  --bg:            #0B0E14;
+  --bg-card:       #0F1520;
+  --bg-panel:      #131C2E;
+  --bg-elevated:   #192236;
+  --border:        #1E2E4A;
+  --border-hi:     #2A3F63;
+  --text-primary:  #E8EDF5;
+  --text-secondary:#7D93B5;
+  --text-dim:      #3A4F70;
+  --text-mono:     #5DADE2;
+  --green:         #00C48C;
+  --red:           #E84040;
+  --radius:        8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  display: flex; flex-direction: column;
+  height: 100vh; overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   START SCREEN
+═══════════════════════════════════════════════ */
+#view-start {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+}
+
+.start-header {
+  background: linear-gradient(135deg, #001A4D 0%, #003C8F 55%, #002D70 100%);
+  border-bottom: 1px solid rgba(245,196,0,0.22);
+  padding: 0 18px;
+  height: 54px;
+  display: flex; align-items: center; gap: 14px;
+  position: relative; flex-shrink: 0; overflow: hidden;
+}
+.start-header::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0px, transparent 48px, rgba(255,255,255,0.018) 48px, rgba(255,255,255,0.018) 49px);
+  pointer-events: none;
+}
+.start-header::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #F5C400 40%, #F5C400 60%, transparent 100%);
+  opacity: 0.55;
+}
+.start-header-text { flex: 1; }
+.start-header-text .brand { font-size: 17px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: #fff; }
+.start-header-text .sub { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2.5px; color: rgba(245,196,0,0.65); text-transform: uppercase; margin-top: 2px; }
+
+.start-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px 20px;
+}
+
+.start-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.airline-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.airline-card {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+.airline-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+.airline-card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--card-accent, var(--border-hi));
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.04);
+}
+.airline-card:active { transform: scale(0.985); }
+
+.card-logo-wrap {
+  width: 64px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.card-logo-wrap.has-bg {
+  background: #fff;
+  padding: 6px 8px;
+}
+.card-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.card-logo-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--card-accent, var(--text-secondary));
+}
+
+.card-info { flex: 1; }
+.card-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+.card-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.card-arrow {
+  color: var(--text-dim);
+  transition: color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.airline-card:hover .card-arrow {
+  color: var(--card-accent, var(--text-secondary));
+  transform: translateX(3px);
+}
+.card-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.card-accent-line {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 12px 0 0 12px;
+  background: var(--card-accent, transparent);
+  opacity: 0.7;
+}
+
+.start-footer {
+  padding: 10px 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.start-footer span {
+  font-family: 'DM Mono', monospace;
+  font-size: 7.5px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════
+   SOUNDBOARD VIEW
+═══════════════════════════════════════════════ */
+#view-board {
+  display: none;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ─── TOPBAR ─────────────────────────────────── */
+.topbar {
+  background: linear-gradient(135deg, #001A4D 0%, #003C8F 55%, #002D70 100%);
+  border-bottom: 1px solid rgba(245,196,0,0.22);
+  padding: 0 18px; height: 54px;
+  display: flex; align-items: center; gap: 14px;
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+.topbar::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0px, transparent 48px, rgba(255,255,255,0.018) 48px, rgba(255,255,255,0.018) 49px);
+  pointer-events: none;
+}
+.topbar::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 40%, var(--accent) 60%, transparent 100%);
+  opacity: 0.55;
+}
+.lh-badge { width: 44px; height: 44px; background: transparent; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.topbar-title { flex: 1; }
+.topbar-title .brand { font-size: 17px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: #fff; }
+.topbar-title .sub { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2.5px; color: rgba(245,196,0,0.65); text-transform: uppercase; margin-top: 2px; }
+#airline-logo-wrap { display: flex; align-items: center; margin-left: auto; }
+#airline-logo-wrap img { height: 26px; object-fit: contain; background: #fff; border-radius: 4px; padding: 2px 7px; }
+/* ─── TOOLBAR ────────────────────────────────── */
+.toolbar {
+  background: #07090F;
+  border-bottom: 1px solid var(--border);
+  padding: 0 14px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.toolbar-left  { display: flex; align-items: center; gap: 4px; }
+.toolbar-right { display: flex; align-items: center; gap: 4px; }
+.toolbar-sep   { width: 1px; height: 16px; background: var(--border-hi); margin: 0 4px; flex-shrink: 0; }
+
+.tool-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 4px 9px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  height: 26px;
+}
+.tool-btn svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.tool-btn:hover { border-color: var(--border-hi); color: var(--text-primary); background: var(--bg-panel); }
+.tool-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(245,196,0,0.07); }
+.tool-btn.active:hover { background: rgba(245,196,0,0.12); }
+
+
+
+/* ─── STATUS BAR ─────────────────────────────── */
+.statusbar {
+  background: #07090F; border-bottom: 1px solid var(--border);
+  padding: 0 16px; height: 36px;
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.status-pill { display: flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px 5px 10px; flex: 1; }
+.status-led { width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); transition: all 0.3s ease; flex-shrink: 0; }
+.status-led.active { background: var(--green); box-shadow: 0 0 6px var(--green); animation: pulse-led 1.8s ease-in-out infinite; }
+@keyframes pulse-led { 0%,100% { box-shadow: 0 0 4px var(--green); } 50% { box-shadow: 0 0 12px var(--green), 0 0 22px rgba(0,196,140,0.3); } }
+#statusText { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-mono); letter-spacing: 1px; text-transform: uppercase; flex: 1; }
+.stop-btn { font-family: 'DM Mono', monospace; font-size: 9px; padding: 4px 12px; border: 1px solid var(--red); border-radius: 4px; background: rgba(232,64,64,0.08); color: var(--red); cursor: pointer; display: none; letter-spacing: 1.5px; transition: background 0.15s; }
+.stop-btn.on { display: block; }
+.stop-btn:hover { background: rgba(232,64,64,0.18); }
+.progbar { height: 2px; background: var(--border); overflow: hidden; flex-shrink: 0; opacity: 0; transition: opacity 0.2s; }
+.progbar.on { opacity: 1; }
+.progbar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-mid), var(--accent)); transition: width 0.1s linear; }
+
+/* ─── CONTENT ────────────────────────────────── */
+.content { padding: 8px 14px 8px; display: flex; flex-direction: column; flex: 1; overflow: hidden; gap: 8px; }
+
+/* ─── SECTION ────────────────────────────────── */
+.section { margin-bottom: 0; display: flex; flex-direction: column; flex: 1; }
+.section-header { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; padding: 0 2px; flex-shrink: 0; }
+.section-stub { width: 12px; height: 1px; background: var(--border-hi); }
+.section-label { font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mono); opacity: 0.65; white-space: nowrap; }
+.section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-hi), transparent); }
+
+/* ─── GRID ───────────────────────────────────── */
+.grid   { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; flex: 1; }
+.grid-2 { grid-template-columns: repeat(2,1fr); }
+
+/* ─── BUTTON ─────────────────────────────────── */
+.btn {
+  position: relative; overflow: hidden;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 16px 8px 10px;
+  cursor: pointer;
+  display: flex; flex-direction: row; align-items: center; gap: 8px;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  flex: 1; width: 100%;
+  will-change: background, box-shadow;
+  transform: translateZ(0);
+}
+.btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(155deg, rgba(255,255,255,0.03) 0%, transparent 55%); pointer-events: none; }
+.btn::before { content: ''; position: absolute; top: 6px; right: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--text-dim); transition: all 0.25s; z-index: 1; }
+.btn:hover { background: var(--bg-elevated); border-color: var(--border-hi); box-shadow: 0 4px 18px rgba(0,60,143,0.18); }
+.btn:active { background: #0D1624; }
+.btn.playing { background: linear-gradient(155deg, #0A1830 0%, #070F1E 100%); border-color: var(--accent-mid); box-shadow: 0 0 0 1px rgba(0,94,184,0.25), 0 6px 24px rgba(0,60,143,0.28), inset 0 0 18px rgba(0,60,143,0.08); }
+.btn.playing::before { background: var(--accent); box-shadow: 0 0 6px var(--accent), 0 0 14px rgba(245,196,0,0.4); }
+.btn.ambient-on { background: linear-gradient(155deg, #071812 0%, #050F0C 100%); border-color: var(--green); box-shadow: 0 0 0 1px rgba(0,196,140,0.2), 0 4px 18px rgba(0,196,140,0.1), inset 0 0 14px rgba(0,196,140,0.05); }
+.btn.ambient-on::before { background: var(--green); box-shadow: 0 0 6px var(--green), 0 0 14px rgba(0,196,140,0.4); }
+.btn-progress { opacity: 0; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent-mid), var(--accent), var(--accent-mid)); background-size: 200% 100%; animation: sweep 2s linear infinite; pointer-events: none; }
+.btn.playing .btn-progress { opacity: 1; }
+@keyframes sweep { to { background-position: -200% 0; } }
+
+/* ─── ERROR FLASH ────────────────────────────── */
+@keyframes error-flash {
+  0%   { border-color: var(--red); box-shadow: 0 0 0 1px rgba(232,64,64,0.5), 0 0 20px rgba(232,64,64,0.35); }
+  50%  { border-color: var(--red); box-shadow: 0 0 0 2px rgba(232,64,64,0.7), 0 0 28px rgba(232,64,64,0.45); }
+  100% { border-color: var(--border); box-shadow: none; }
+}
+.btn.error-flash {
+  animation: error-flash 0.55s ease-out forwards;
+}
+
+.btn-icon { flex-shrink: 0; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: color 0.2s; }
+.btn-icon svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.btn:hover .btn-icon { color: var(--text-primary); }
+.btn.playing .btn-icon { color: var(--accent); }
+.btn.ambient-on .btn-icon { color: var(--green); }
+
+.btn-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.btn-label { font-size: 10px; font-weight: 500; letter-spacing: 0.4px; color: var(--text-primary); line-height: 1.2; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn.playing .btn-label { color: #fff; }
+.btn-sub { font-family: 'DM Mono', monospace; font-size: 7.5px; color: var(--text-dim); letter-spacing: 1.5px; text-transform: uppercase; }
+.btn.ambient-on .btn-sub { color: var(--green); }
+.btn.playing .btn-sub { color: var(--accent-dim); }
+
+/* ─── KNOB ───────────────────────────────────── */
+.knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 10; position: relative; flex-shrink: 0; padding-right: 4px; }
+.knob { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2A3A55, #0D1525); border: 1px solid var(--border-hi); box-shadow: 0 2px 6px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06); position: relative; cursor: ns-resize; flex-shrink: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+.knob:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.6), 0 0 8px rgba(245,196,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08); }
+.knob-dot { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); width: 2px; height: 6px; border-radius: 1px; background: var(--accent); transform-origin: 50% 10px; }
+.knob-val { font-family: 'DM Mono', monospace; font-size: 7.5px; color: var(--text-secondary); letter-spacing: 0.5px; text-align: center; user-select: none; }
+
+.grid:not(.grid-2) .btn { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px 10px 6px; }
+.grid:not(.grid-2) .btn-text { align-items: center; }
+.grid:not(.grid-2) .knob-wrap { padding-right: 0; flex-direction: row; gap: 6px; }
+
+/* ─── FOOTER ─────────────────────────────────── */
+.footer { text-align: center; padding: 3px 16px; flex-shrink: 0; }
+.footer-text { font-family: 'DM Mono', monospace; font-size: 7.5px; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; }
+
+/* ─── FILE LOADER ────────────────────────────── */
+.btn-load { position: absolute; bottom: 5px; right: 6px; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.15s; cursor: pointer; z-index: 20; color: var(--text-dim); }
+.btn-load svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.btn:hover .btn-load { opacity: 1; }
+.btn-load:hover { color: var(--accent) !important; }
+.btn.custom-file .btn-load { color: var(--accent); opacity: 0.6; }
+.btn.custom-file::after { background: linear-gradient(155deg, rgba(245,196,0,0.05) 0%, transparent 55%); }
+.btn.custom-file .btn-sub::after { content: ' ★'; color: var(--accent); opacity: 0.7; }
+
+/* hide upload icon when airline is locked */
+body.airline-locked .btn-load { display: none !important; }
+
+/* btn-hint: small arrow label pointing to folder icon */
+.btn-hint {
+  display: none;
+  position: absolute;
+  bottom: 4px;
+  left: 8px;
+  right: 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  text-align: left;
+  line-height: 1.4;
+  background: linear-gradient(180deg, transparent 0%, var(--bg-panel) 40%);
+  padding-top: 12px;
+}
+.btn-hint::after { content: ''; }
+.btn-hint .hint-rc::after { content: ' →'; color: var(--accent); font-size: 9px; }
+.btn-hint .hint-rc {
+  display: block;
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+body.airline-general .btn-hint { display: block; }
+body.airline-general .btn:hover .btn-hint { opacity: 1; }
+
+/* ─── CUSTOM SOUND HINT ──────────────────────── */
+#custom-hint {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px 2px;
+  flex-shrink: 0;
+}
+#custom-hint .hint-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 7.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+#custom-hint .hint-arrow {
+  color: var(--accent);
+  font-size: 9px;
+  animation: hint-bounce 1.4s ease-in-out infinite;
+}
+#custom-hint .hint-rc {
+  font-family: 'DM Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  opacity: 0.6;
+  margin-left: 4px;
+}
+@keyframes hint-bounce { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+body.airline-general #custom-hint { display: flex; }
+
+.load-tooltip { position: fixed; background: #0F1520; border: 1px solid var(--border-hi); color: var(--text-secondary); font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 1px; padding: 4px 8px; border-radius: 4px; pointer-events: none; z-index: 999; opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
+.load-tooltip.show { opacity: 1; }
+
+/* ─── VERSION BADGE ──────────────────────────── */
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(245,196,0,0.08);
+  border: 1px solid rgba(245,196,0,0.25);
+  border-radius: 20px;
+  padding: 3px 10px 3px 7px;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+.version-badge .vdot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  flex-shrink: 0;
+}
+.version-badge span {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+}

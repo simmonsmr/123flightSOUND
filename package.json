@@ -1,0 +1,48 @@
+{
+  "name": "123flightsound",
+  "version": "2.0.0",
+  "description": "Cabin PA Soundboard for Flight Simulation",
+  "author": "123myapp.de",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist":  "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "de.stefan.123flightsound",
+    "productName": "123flightSOUND",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "shortcutName": "123flightSOUND",
+      "runAfterFinish": true
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "CHANGELOG.html",
+      "logo.png",
+      "logo2.png",
+      "icon.png",
+      "icon.ico",
+      "audio/**"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron":         "^30.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}

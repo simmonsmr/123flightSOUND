@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>123flightSOUND</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     VIEW: START SCREEN
+═══════════════════════════════════════════ -->
+<div id="view-start">
+  <div class="start-header">
+    <div class="lh-badge">
+      <img src="logo.png" alt="123flightSOUND" style="width:42px;height:42px;object-fit:contain;border-radius:4px;">
+    </div>
+    <div class="start-header-text">
+      <div class="brand">123flightSOUND</div>
+      <div class="sub">inFlight Sounds</div>
+    </div>
+    <span class="version-badge" id="version-badge" style="cursor:pointer;"><span class="vdot"></span><span>V2.0</span></span>
+  </div>
+
+  <div class="start-body">
+    <div class="start-label">Select Airline Profile</div>
+
+    <div class="airline-grid">
+
+      <!-- GENERAL -->
+      <div class="airline-card" data-airline="general" style="--card-accent:#5DADE2">
+        <div class="card-accent-line"></div>
+        <div class="card-logo-wrap">
+          <span class="card-logo-text" style="color:#5DADE2">GEN</span>
+        </div>
+        <div class="card-info">
+          <div class="card-name">General</div>
+          <div class="card-desc">Generic · audio/general/</div>
+        </div>
+        <div class="card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+
+      <!-- INDIGO -->
+      <div class="airline-card" data-airline="indigo" style="--card-accent:#6C4DFF">
+        <div class="card-accent-line"></div>
+        <div class="card-logo-wrap has-bg">
+          <img src="logo2.png" alt="IndiGo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span style="display:none;font-family:'DM Mono',monospace;font-size:14px;font-weight:600;letter-spacing:1px;color:#6C4DFF">IndiGo</span>
+        </div>
+        <div class="card-info">
+          <div class="card-name">IndiGo</div>
+          <div class="card-desc">6E · audio/indigo/</div>
+        </div>
+        <div class="card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="start-footer">
+    <span>123flightSOUND · Cabin Systems · © 2025</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     VIEW: SOUNDBOARD
+═══════════════════════════════════════════ -->
+<div id="view-board">
+
+  <div class="topbar">
+    <div class="lh-badge">
+      <img src="logo.png" alt="123flightSOUND Logo" style="width:42px;height:42px;object-fit:contain;border-radius:4px;">
+    </div>
+    <div class="topbar-title">
+      <div class="brand">123flightSOUND</div>
+      <div class="sub">inFlight Sounds V2.0</div>
+    </div>
+    <div id="airline-logo-wrap">
+      <span id="logo-general" style="display:none;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:2px;color:#5DADE2">GEN</span>
+      <img  id="logo-indigo"  src="logo2.png" alt="IndiGo"
+            style="display:none;height:26px;object-fit:contain;background:#fff;border-radius:4px;padding:2px 8px;"
+            onerror="window.indigoLogoOk=false" onload="window.indigoLogoOk=true">
+      <span id="logo-indigo-text" style="display:none;font-family:'DM Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1px;color:#6C4DFF">IndiGo</span>
+    </div>
+  </div>
+
+  <!-- ── TOOLBAR: dedicated action bar, room to grow ── -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="tool-btn" id="backBtn">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Airlines
+      </button>
+      <div class="toolbar-sep"></div>
+      <button class="tool-btn" id="pinBtn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><line x1="12" y1="10" x2="12" y2="18"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+        <span id="pin-label">Stay on top</span>
+      </button>
+    </div>
+    <div class="toolbar-right">
+      <!-- reserved for future controls -->
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <div class="status-pill">
+      <div class="status-led" id="dot"></div>
+      <span id="statusText">SYS READY · STANDBY</span>
+    </div>
+    <button class="stop-btn" id="stopBtn">■ STOP</button>
+  </div>
+  <div class="progbar" id="prog"><div class="progbar-fill" id="bar"></div></div>
+
+  <div class="content">
+
+    <!-- SIGNAL -->
+    <div class="section">
+      <div class="section-header"><div class="section-stub"></div><div class="section-label">Signal</div><div class="section-line"></div></div>
+      <div class="grid grid-2">
+
+        <button class="btn" data-file="dingdong.mp3" data-loop="false" data-handler="toggle">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Intercom</span><span class="btn-sub">CHIME</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_dingdong"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+        <button class="btn" data-file="cabinambient.mp3" data-loop="true" data-handler="toggle">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Cabin Ambient</span><span class="btn-sub">LOOP</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_cabinambient"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- BOARDING -->
+    <div class="section">
+      <div class="section-header"><div class="section-stub"></div><div class="section-label">Boarding</div><div class="section-line"></div></div>
+      <div class="grid grid-2">
+
+        <button class="btn" data-file="Boarding_Music.mp3" data-loop="true" data-handler="toggle">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Boarding Music</span><span class="btn-sub">BGM</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_boarding"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+        <button class="btn" data-file="Welcome_Captain_.mp3">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span>
+          <div class="btn-text"><span class="btn-label" id="lbl-welcome">Welcome</span><span class="btn-sub">PA</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_welcome"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- PRE-FLIGHT -->
+    <div class="section">
+      <div class="section-header"><div class="section-stub"></div><div class="section-label">Pre-Flight</div><div class="section-line"></div></div>
+      <div class="grid grid-2">
+
+        <button class="btn" data-file="Safety_Video.mp3">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Safety Video</span><span class="btn-sub">DEMO</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_safety"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+        <button class="btn" data-file="Captain_Prepare_Departure.mp3">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19.5 2.5S18 2 16.5 3.5L13 7 4.8 5.2 3.4 6.6l8 4-2 3-4-1-1.4 1.4 4 2 2 4 1.4-1.4-1-4 3-2 4 8z"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Departure</span><span class="btn-sub">PA</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_departure"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- INFLIGHT -->
+    <div class="section">
+      <div class="section-header"><div class="section-stub"></div><div class="section-label">Inflight</div><div class="section-line"></div></div>
+      <div class="grid grid-2">
+
+        <button class="btn" data-file="coffe.mp3">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Coffee Service</span><span class="btn-sub">PA</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_coffe"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+        <button class="btn" data-file="Crew_SeatUpright.mp3">
+          <div class="btn-progress"></div>
+          <div class="btn-hint">Add your own Sound<span class="hint-rc">Right-click to restore default</span></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="4" height="9" rx="1"/><path d="M7 15h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1"/><path d="M7 20h10a2 2 0 0 0 2-2v-1"/><circle cx="10" cy="4" r="2"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Prepare for Landing</span><span class="btn-sub">PA</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_seatupright"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- DESCENT & LANDING -->
+    <div class="section">
+      <div class="section-header"><div class="section-stub"></div><div class="section-label">Descent &amp; Landing</div><div class="section-line"></div></div>
+      <div class="grid">
+
+        <button class="btn" data-file="Captain_Decent.mp3">
+          <div class="btn-progress"></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Captain Descent</span><span class="btn-sub">PA</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_descent"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+        <button class="btn" data-file="arrivalcrosscheck.mp3" data-loop="false" data-handler="toggle">
+          <div class="btn-progress"></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="btn-text"><span class="btn-label">Arrival Crosscheck</span><span class="btn-sub">CHIME</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_arrivalcrosscheck"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+        <button class="btn" data-file="After_landing.mp3">
+          <div class="btn-progress"></div>
+          <div class="btn-load"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="btn-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+          <div class="btn-text"><span class="btn-label">After Landing</span><span class="btn-sub">PA</span></div>
+          <div class="knob-wrap"><div class="knob" data-key="vol_afterlanding"><div class="knob-dot"></div></div><span class="knob-val">100%</span></div>
+        </button>
+
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div id="custom-hint">
+    <span class="hint-text">Add your own Sound</span>
+    <span class="hint-arrow">→</span>
+    <svg style="width:10px;height:10px;stroke:var(--text-dim);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <span class="hint-rc">· Rechtsklick = Standard</span>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text" id="footer-airline">123flightSOUND · Cabin Systems · © 2025</div>
+  </div>
+
+</div><!-- /view-board -->
+
+<script src="renderer.js"></script>
+</body>
+</html>
