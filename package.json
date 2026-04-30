@@ -1,12 +1,32 @@
 {
   "name": "123flightsound",
-  "version": "2.0.0",
-  "description": "Cabin PA Soundboard for Flight Simulation",
-  "author": "123myapp.de",
+  "version": "3.0.0",
+  "description": "Automatic cabin announcements for Microsoft Flight Simulator 2020/2024, powered by SimConnect.",
+  "author": "123myapp.de / Stefan Simons",
+  "license": "GPL-3.0-only",
+  "homepage": "https://flightsim.to/addon/107318/123flightsound-elevate-your-simulation",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simmonsmr/123flightSOUND.git"
+  },
+  "bugs": {
+    "url": "https://github.com/simmonsmr/123flightSOUND/issues"
+  },
+  "keywords": [
+    "msfs",
+    "msfs2020",
+    "msfs2024",
+    "simconnect",
+    "flight-simulator",
+    "cabin-announcements",
+    "soundboard",
+    "electron"
+  ],
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist":  "electron-builder --win --x64"
+    "dist": "electron-builder --win --x64",
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js"
   },
   "build": {
     "appId": "de.stefan.123flightsound",
@@ -41,8 +61,14 @@
       "output": "dist"
     }
   },
+  "dependencies": {
+    "node-simconnect": "^4.0.0"
+  },
   "devDependencies": {
-    "electron":         "^30.0.0",
+    "electron": "^30.0.0",
     "electron-builder": "^25.0.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start MSFS
+        2. Open 123flightSOUND
+        3. Enable Auto-Play
+        4. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 123flightSOUND version
+      placeholder: v3.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: sim
+    attributes:
+      label: Simulator
+      options:
+        - MSFS 2020
+        - MSFS 2024
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional details
